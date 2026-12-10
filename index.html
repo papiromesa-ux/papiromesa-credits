@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PAPIROMESA · Sistema de créditos</title>
-  <meta name="description" content="Dos paneles de créditos —PAPIROMESA-UX y PAPIROMESA GAMES— para incrustar por URL en cualquier web o videojuego.">
+  <title>PAPIROMESA · Opening Credits</title>
+  <meta name="description" content="Dos pantallas de apertura —PAPIROMESA-UX y PAPIROMESA GAMES— para incrustar por URL en cualquier web o videojuego.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#e7e0d1">
   <link rel="stylesheet" href="assets/credits.css">
@@ -71,6 +71,18 @@
       color: var(--ink-2);
       text-wrap: pretty;
     }
+
+    .pv-note {
+      max-width: 64ch;
+      margin: 1.3rem 0 0;
+      padding: 0.9rem 1rem;
+      border-left: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.38);
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+    .pv-note strong { color: var(--accent-ink); }
 
     .pv-badges {
       display: flex;
@@ -271,17 +283,22 @@
   <div class="pv-wrap">
 
     <header class="pv-hero">
-      <p class="pv-kicker">PAPIROMESA · Sistema de créditos</p>
+      <p class="pv-kicker">PAPIROMESA · Opening Credits</p>
       <h1 class="pv-title">Dos paneles.<br><em>Un mismo doblez.</em></h1>
       <p class="pv-lede">
-        Los créditos del estudio, siempre iguales. Elige el panel de la división,
-        copia el código y pégalo donde lo necesites: una web, un juego o una página
-        especial. Todo vive en este repositorio.
+        Las pantallas de apertura del estudio, siempre iguales. Elige la división,
+        copia el código y pégalo donde lo necesites: al inicio de una web, un
+        videojuego o una página especial. Todo vive en este repositorio.
+      </p>
+      <p class="pv-note">
+        <strong>Esto es un splash screen, no una lista de roles:</strong> la
+        pantalla que muestra la marca antes del menú, como los logos de SEGA,
+        EA o PlayStation.
       </p>
       <ul class="pv-badges">
-        <li class="pv-badge">Copia y pega</li>
+        <li class="pv-badge">Splash screen</li>
         <li class="pv-badge">Altura automática</li>
-        <li class="pv-badge">Sin dependencias</li>
+        <li class="pv-badge">Copia y pega</li>
         <li class="pv-badge">Un solo diseño</li>
       </ul>
     </header>
@@ -293,11 +310,11 @@
         <div class="pv-block-head">
           <span class="pv-num" aria-hidden="true">01</span>
           <h2>Web</h2>
-          <p>Para webs, portfolios y productos digitales. Acento verde tinta.</p>
+          <p>Pantalla de apertura para webs, portfolios y productos digitales. Acento verde tinta.</p>
         </div>
 
         <div class="pv-frame">
-          <iframe data-pm-credits src="web/" title="Créditos — PAPIROMESA-UX" height="760" loading="lazy"></iframe>
+          <iframe data-pm-credits src="web/" title="Opening Credits — PAPIROMESA-UX" height="760" loading="lazy"></iframe>
         </div>
 
         <div class="pv-tools">
@@ -314,11 +331,11 @@
         <div class="pv-block-head">
           <span class="pv-num" aria-hidden="true">02</span>
           <h2>Games</h2>
-          <p>Para videojuegos, demos y prototipos. Acento terracota.</p>
+          <p>Pantalla de apertura para videojuegos, demos y prototipos. Acento terracota.</p>
         </div>
 
         <div class="pv-frame">
-          <iframe data-pm-credits src="games/" title="Créditos — PAPIROMESA GAMES" height="760" loading="lazy"></iframe>
+          <iframe data-pm-credits src="games/" title="Opening Credits — PAPIROMESA GAMES" height="760" loading="lazy"></iframe>
         </div>
 
         <div class="pv-tools">
@@ -344,7 +361,7 @@
           </li>
           <li class="pv-step">
             <b>03 · Pega</b>
-            <p>Pégalo en cualquier página con HTML. El script va una sola vez por página.</p>
+            <p>Pégalo al inicio de cualquier página con HTML. El script va una sola vez por página.</p>
           </li>
         </ol>
       </section>
@@ -352,7 +369,7 @@
     </main>
 
     <footer class="pv-foot">
-      <span>PAPIROMESA · Créditos</span>
+      <span>PAPIROMESA · Opening Credits</span>
       <span>v1.0 · <span data-year>2026</span> · Hecho de papel y código</span>
     </footer>
 
@@ -369,8 +386,8 @@
         games: new URL("games/", base).href
       };
       var titles = {
-        web: "Créditos — PAPIROMESA-UX",
-        games: "Créditos — PAPIROMESA GAMES"
+        web: "Opening Credits — PAPIROMESA-UX",
+        games: "Opening Credits — PAPIROMESA GAMES"
       };
       var scriptUrl = new URL("embed.js", base).href;
 

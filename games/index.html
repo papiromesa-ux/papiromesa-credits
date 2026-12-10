@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Créditos · PAPIROMESA GAMES</title>
-  <meta name="description" content="Panel de créditos de PAPIROMESA GAMES, la división de videojuegos de PAPIROMESA.">
+  <title>Opening Credits · PAPIROMESA GAMES</title>
+  <meta name="description" content="Pantalla de apertura (opening credits) de PAPIROMESA GAMES, la división de videojuegos de PAPIROMESA.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f4eddd">
   <link rel="stylesheet" href="../assets/credits.css">
 </head>
 <body class="panel-page" data-accent="games">
   <main class="stage">
-    <article class="panel">
+    <article class="panel panel--opening" aria-label="Opening credits de PAPIROMESA GAMES">
 
       <span class="panel__fold" aria-hidden="true"></span>
 
-      <header class="head">
-        <svg class="mark" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+      <div class="opening">
+        <svg class="opening__mark" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
           <path class="mark__sheet"  d="M10 7h27l10 10v32H10z"/>
           <path class="mark__fold"   d="M37 7v10h10z"/>
           <path class="mark__crease" d="M10 49L37 17"/>
@@ -24,67 +24,18 @@
           <path class="mark__edge"   d="M10 7h27l10 10v32H10z"/>
         </svg>
 
-        <div class="head__text">
-          <p class="kicker">PAPIROMESA <span class="kicker__dot">·</span> Créditos</p>
-          <h1 class="wordmark">PAPIROMESA</h1>
-          <p class="division">
-            <span class="division__rule" aria-hidden="true"></span>
-            <span class="division__name">GAMES</span>
-            <span class="division__desc">Estudio de videojuegos</span>
-          </p>
-        </div>
-      </header>
+        <h1 class="opening__wordmark">PAPIROMESA</h1>
+        <span class="opening__rule" aria-hidden="true"></span>
+        <p class="opening__division">GAMES</p>
+        <p class="opening__tagline">Estudio de videojuegos</p>
+      </div>
 
-      <p class="lede">
-        Hacemos videojuegos que se pliegan: ideas pequeñas,
-        mundos enteros y papel en cada esquina.
-      </p>
-
-      <dl class="meta">
-        <div>
-          <dt>División</dt>
-          <dd>PAPIROMESA GAMES</dd>
-        </div>
-        <div>
-          <dt>Especialidad</dt>
-          <dd>Juego y narrativa</dd>
-        </div>
-        <div>
-          <dt>Alcance</dt>
-          <dd>Videojuegos y prototipos</dd>
-        </div>
-        <div>
-          <dt>Panel</dt>
-          <dd>Único · v1.0</dd>
-        </div>
-      </dl>
-
-      <section class="credits" aria-labelledby="credits-title">
-        <div class="credits__head">
-          <h2 id="credits-title">Créditos</h2>
-          <span class="credits__tag">Todos los juegos</span>
-        </div>
-
-        <ul class="roles">
-          <li class="role"><span class="role__n" aria-hidden="true">01</span><span class="role__name">Dirección creativa</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">02</span><span class="role__name">Diseño de juego</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">03</span><span class="role__name">Programación</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">04</span><span class="role__name">Arte y origami</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">05</span><span class="role__name">Música y sonido</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">06</span><span class="role__name">Narrativa</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">07</span><span class="role__name">Pruebas y pulido</span></li>
-          <li class="role"><span class="role__n" aria-hidden="true">08</span><span class="role__name">Localización</span></li>
-        </ul>
-
-        <p class="note">
-          Juego, arte y papel por <strong>PAPIROMESA GAMES</strong>.
-          Este panel es el mismo en todos los videojuegos del estudio.
+      <footer class="opening__foot">
+        <p class="opening__legal">
+          © <span data-year>2026</span> PAPIROMESA GAMES
+          <span class="opening__legal-sub">Todos los derechos reservados</span>
         </p>
-      </section>
-
-      <footer class="foot">
-        <p class="foot__meta">© <span data-year>2026</span> PAPIROMESA GAMES</p>
-        <span class="stamp">Mismo panel · v1.0</span>
+        <span class="stamp">Opening Credits · v1.0</span>
       </footer>
 
     </article>

@@ -1,5 +1,6 @@
 /* ============================================================
-   PAPIROMESA · Sistema de créditos
+   PAPIROMESA · Opening Credits
+   Pantallas de apertura (splash screens) del estudio.
    Un solo diseño. Dos paneles: UX (web) y GAMES (videojuegos).
    Papel, origami y tipografía editorial.
    ============================================================ */
@@ -104,6 +105,13 @@ body {
     0 2px 6px -2px rgba(30, 25, 18, 0.16);
 }
 
+/* Altura de una pantalla de apertura */
+.panel--opening {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(430px, 40vw + 230px, 540px);
+}
+
 /* Esquina doblada (origami) */
 .panel__fold {
   position: absolute;
@@ -118,20 +126,22 @@ body {
   pointer-events: none;
 }
 
-/* ---------- Cabecera ---------- */
-.head {
+/* ---------- Composición de apertura ---------- */
+.opening {
+  flex: 1;
   display: flex;
-  align-items: flex-start;
-  gap: clamp(14px, 2.6vw, 22px);
-  /* deja aire para la esquina doblada */
-  padding-right: clamp(22px, 6vw, 44px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(16px, 4vw, 34px) 0;
 }
 
-.mark {
-  flex: none;
-  width: clamp(40px, 6.4vw, 56px);
+.opening__mark {
+  width: clamp(64px, 10vw, 94px);
   height: auto;
-  filter: drop-shadow(0 2px 1.5px rgba(30, 25, 18, 0.16));
+  margin-bottom: clamp(16px, 2.6vw, 24px);
+  filter: drop-shadow(0 3px 2px rgba(30, 25, 18, 0.18));
 }
 
 .mark__sheet  { fill: var(--paper-hi); }
@@ -140,202 +150,64 @@ body {
 .mark__edge   { fill: none; stroke: rgba(34, 30, 24, 0.45); stroke-width: 1.15; stroke-linejoin: round; }
 .mark__crease { fill: none; stroke: rgba(34, 30, 24, 0.18); stroke-width: 1; }
 
-.head__text { min-width: 0; }
-
-.kicker {
-  margin: 0 0 0.6rem;
-  font: 600 10px/1 var(--font-mono);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-.kicker__dot { color: var(--ink-3); }
-
-.wordmark {
+.opening__wordmark {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.05rem, 6.2vw, 3.45rem);
+  font-size: clamp(2.2rem, 9vw, 4.7rem);
   line-height: 0.92;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-.division {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.55rem 0.7rem;
-  margin: 0.85rem 0 0;
-  font-size: 10.5px;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.division__rule {
-  align-self: center;
-  width: 26px;
+.opening__rule {
+  display: block;
+  width: 32px;
   height: 1px;
-  flex: none;
+  margin: clamp(14px, 2.4vw, 20px) 0 clamp(12px, 2vw, 16px);
   background: var(--accent);
 }
 
-.division__name {
-  font: 700 10.5px/1 var(--font-body);
-  letter-spacing: 0.3em;
+.opening__division {
+  margin: 0 -0.58em 0 0;
+  font: 700 clamp(12px, 2.2vw, 15px)/1 var(--font-body);
+  letter-spacing: 0.58em;
+  text-transform: uppercase;
   color: var(--accent-ink);
 }
 
-.division__desc {
-  font: 600 9.5px/1.2 var(--font-body);
-  letter-spacing: 0.18em;
-  color: var(--ink-3);
-}
-.division__desc::before {
-  content: "·";
-  margin-right: 0.55rem;
-  color: var(--ink-3);
-}
-
-/* ---------- Entradilla ---------- */
-.lede {
-  margin: clamp(18px, 3vw, 26px) 0 0;
-  max-width: 48ch;
-  font-size: clamp(14px, 1.9vw, 16.5px);
-  line-height: 1.58;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-
-/* ---------- Ficha ---------- */
-.meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  gap: 1rem 1.6rem;
-  margin: clamp(20px, 3.4vw, 30px) 0 0;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.meta dt {
-  margin: 0;
-  font: 600 9px/1 var(--font-mono);
-  letter-spacing: 0.22em;
+.opening__tagline {
+  margin: clamp(10px, 1.8vw, 14px) -0.2em 0 0;
+  font: 500 10px/1.5 var(--font-mono);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-.meta dd {
-  margin: 0.42rem 0 0;
-  font-size: 13.5px;
-  line-height: 1.3;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* ---------- Créditos ---------- */
-.credits { margin-top: clamp(22px, 3.6vw, 32px); }
-
-.credits__head {
+/* ---------- Pie legal ---------- */
+.opening__foot {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.credits__head h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  font: 700 11px/1 var(--font-mono);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.credits__head h2::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex: none;
-  background: var(--accent);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-.credits__tag {
-  font: 500 9.5px/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-
-.roles {
-  list-style: none;
-  margin: 0.55rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(18px, 4vw, 40px);
-}
-
-.role {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  padding: 0.62rem 0;
-  border-bottom: 1px dashed var(--line);
-}
-
-.role__n {
-  flex: none;
-  min-width: 1.5em;
-  font: 500 9.5px/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.role__name {
-  font-size: 13.5px;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-.note {
-  margin: 1.05rem 0 0;
-  max-width: 64ch;
-  font-size: 12px;
-  line-height: 1.58;
-  color: var(--ink-3);
-  text-wrap: pretty;
-}
-
-.note strong {
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-
-/* ---------- Pie ---------- */
-.foot {
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-top: clamp(20px, 3.2vw, 28px);
-  padding-top: 1rem;
+  padding-top: clamp(0.85rem, 2vw, 1.1rem);
   border-top: 1px solid var(--line);
 }
 
-.foot__meta {
+.opening__legal {
   margin: 0;
-  font: 500 10px/1.4 var(--font-mono);
-  letter-spacing: 0.14em;
+  font: 500 9.5px/1.7 var(--font-mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
+}
+
+.opening__legal-sub {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
 }
 
 .stamp {
@@ -352,13 +224,14 @@ body {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 560px) {
-  .roles { grid-template-columns: 1fr; }
   .stamp { margin-left: 0; }
+  .opening__foot { align-items: flex-start; }
 }
 
 /* ---------- Impresión ---------- */
 @media print {
   .panel-page { padding: 0; }
+  .panel--opening { min-height: 0; }
   .panel {
     box-shadow: none;
     border-color: #bbb;

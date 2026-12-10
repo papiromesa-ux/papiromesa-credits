@@ -1,6 +1,10 @@
-# PAPIROMESA · Créditos
+# PAPIROMESA · Opening Credits
 
-Dos paneles de créditos, un solo diseño. Papel, origami y tipografía editorial.
+Dos pantallas de apertura, un solo diseño. Papel, origami y tipografía editorial.
+
+> **Esto es un splash screen / opening credits**, la pantalla que muestra la
+> marca al inicio de un juego o una web —como los logos de SEGA, EA o
+> PlayStation antes del menú—. **No es una lista de créditos de equipo.**
 
 - **`web/`** → PAPIROMESA-UX (desarrollo web) · acento verde tinta
 - **`games/`** → PAPIROMESA GAMES (videojuegos) · acento terracota
@@ -21,8 +25,8 @@ papiromesa-credits/
 ├── assets/
 │   ├── credits.css     Diseño compartido (tokens + panel)
 │   └── panel.js        Año dinámico + aviso de altura
-├── web/index.html      Panel PAPIROMESA-UX
-├── games/index.html    Panel PAPIROMESA GAMES
+├── web/index.html      Opening credits de PAPIROMESA-UX
+├── games/index.html    Opening credits de PAPIROMESA GAMES
 └── .nojekyll           Necesario para GitHub Pages
 ```
 
@@ -64,7 +68,7 @@ previsualizar; en producción no se usa.
 ```html
 <iframe data-pm-credits
         src="https://USUARIO.github.io/papiromesa-credits/games/"
-        title="Créditos — PAPIROMESA GAMES"
+        title="Opening Credits — PAPIROMESA GAMES"
         height="760" loading="lazy"></iframe>
 
 <script src="https://USUARIO.github.io/papiromesa-credits/embed.js" defer></script>
@@ -83,39 +87,30 @@ Si no quieres JavaScript, el iframe también funciona con una altura fija:
 
 ```html
 <iframe src="https://USUARIO.github.io/papiromesa-credits/web/"
-        title="Créditos — PAPIROMESA-UX"
-        style="width:100%;height:760px;border:0"
+        title="Opening Credits — PAPIROMESA-UX"
+        style="width:100%;height:600px;border:0"
         loading="lazy"></iframe>
 ```
 
 ---
 
-## Editar los créditos
-
-### Roles y textos
+## Editar la pantalla
 
 En `web/index.html` o `games/index.html`:
 
-- `<h1 class="wordmark">` → nombre grande.
-- `<p class="division">` → división y descripción.
-- `<p class="lede">` → frase de presentación.
-- `<dl class="meta">` → ficha (división, especialidad, alcance, panel).
-- `<ul class="roles">` → lista de créditos. Cada línea:
+- `<h1 class="opening__wordmark">` → nombre grande (PAPIROMESA).
+- `<p class="opening__division">` → división (UX / GAMES).
+- `<p class="opening__tagline">` → frase corta bajo la división.
+- `<p class="opening__legal">` → copyright y aviso legal.
+- `<span class="stamp">` → sello de versión.
+
+### Créditos de motor / middleware (opcional)
+
+Si quieres acreditar herramientas en la misma pantalla, añade una línea al pie
+o cambia la tagline:
 
 ```html
-<li class="role">
-  <span class="role__n" aria-hidden="true">01</span>
-  <span class="role__name">Dirección creativa</span>
-</li>
-```
-
-Para poner **nombre y rol** en la misma línea, cambia el contenido:
-
-```html
-<li class="role">
-  <span class="role__n" aria-hidden="true">01</span>
-  <span class="role__name">Dirección creativa — Tu Nombre</span>
-</li>
+<p class="opening__tagline">Hecho con Three.js · Audio con Wwise</p>
 ```
 
 ### Año
@@ -126,12 +121,13 @@ data-year>` y borra el bloque del año en `assets/panel.js`.
 ### Enlace al estudio
 
 El pie no incluye enlace a propósito, para que el panel sea portable. Si
-quieres añadirlo, edita `<p class="foot__meta">`:
+quieres añadirlo, edita `<p class="opening__legal">`:
 
 ```html
-<p class="foot__meta">
+<p class="opening__legal">
   © <span data-year>2026</span>
   <a href="https://tudominio.com">PAPIROMESA-UX</a>
+  <span class="opening__legal-sub">Todos los derechos reservados</span>
 </p>
 ```
 
@@ -156,7 +152,7 @@ El atributo está en el `<body>` de cada panel: `data-accent="web"` o
 1. Copia `games/` a `nueva-division/`.
 2. En el `<body>`, cambia `data-accent="games"` por el nombre nuevo.
 3. Añade su acento en `credits.css`.
-4. Ajusta el `<title>`, el wordmark y los créditos.
+4. Ajusta el `<title>`, el wordmark, la división y la tagline.
 5. En `index.html`, duplica un bloque `.pv-block` y actualiza los botones.
 
 ---
@@ -169,6 +165,8 @@ El atributo está en el `<body>` de cada panel: `data-accent="web"` o
   aunque la web que lo incrusta esté en modo oscuro.
 - **Fondo transparente**: el iframe deja ver la página anfitriona; la tarjeta
   de papel flota con su propia sombra.
+- **Altura de apertura**: el panel mide entre 430 y 540 px según el ancho, para
+  sentirse como una pantalla de inicio sin ocupar toda la página.
 - **Accesibilidad**: HTML semántico, contraste alto, `focus-visible`, texto
   escalable. No hay animaciones ni movimiento.
 - **Impresión**: los créditos se pueden imprimir sin sombras ni sello.
