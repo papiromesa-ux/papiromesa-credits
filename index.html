@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAPIROMESA · Sistema de créditos</title>
+  <meta name="description" content="Dos paneles de créditos —PAPIROMESA-UX y PAPIROMESA GAMES— para incrustar por URL en cualquier web o videojuego.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e7e0d1">
+  <link rel="stylesheet" href="assets/credits.css">
+  <style>
+    /* ---------- Página de previsualización ---------- */
+    .preview {
+      background-color: #e7e0d1;
+      background-image:
+        var(--grain),
+        radial-gradient(120% 80% at 50% -20%,
+          #f6f0e2 0%, #e7e0d1 55%, #ded5c2 100%);
+      background-size: 200px 200px, 100% 100%;
+      background-blend-mode: multiply, normal;
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .pv-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: clamp(30px, 5vw, 66px) clamp(16px, 4vw, 32px) 48px;
+    }
+
+    .pv-sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Hero */
+    .pv-kicker {
+      margin: 0;
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+
+    .pv-title {
+      margin: 0.65rem 0 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.35rem, 7.2vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: -0.015em;
+    }
+    .pv-title em {
+      font-style: italic;
+      color: var(--accent-ink);
+    }
+
+    .pv-lede {
+      max-width: 58ch;
+      margin: 1.15rem 0 0;
+      font-size: clamp(14px, 1.8vw, 16.5px);
+      line-height: 1.62;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .pv-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pv-badge {
+      padding: 0.45rem 0.62rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.38);
+      font: 500 9.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    /* Bloques */
+    .pv-block {
+      margin-top: clamp(46px, 7vw, 82px);
+      padding-top: clamp(24px, 4vw, 34px);
+      border-top: 1px solid var(--line);
+    }
+
+    .pv-block-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .pv-num {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.2em;
+      color: var(--accent-ink);
+      border: 1px solid currentColor;
+      padding: 0.4rem 0.5rem;
+    }
+    .pv-block h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3.4vw, 2rem);
+      letter-spacing: -0.01em;
+    }
+    .pv-block-head p {
+      margin: 0 0 0 auto;
+      max-width: 44ch;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-3);
+    }
+
+    .pv-frame iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: transparent;
+    }
+
+    /* Herramientas */
+    .pv-tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .pv-url {
+      min-width: 0;
+      width: 100%;
+      padding: 0.72rem 0.8rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--ink-2);
+      font: 500 11.5px/1.2 var(--font-mono);
+    }
+    .pv-url:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .pv-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink);
+      font: 600 10.5px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.78rem 0.9rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease,
+                  color 0.18s ease, transform 0.12s ease;
+    }
+    .pv-btn:hover {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: var(--accent);
+    }
+    .pv-btn:active { transform: translateY(1px); }
+    .pv-btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--paper-hi);
+    }
+    .pv-btn--primary:hover {
+      background: var(--accent-ink);
+      border-color: var(--accent-ink);
+      color: var(--paper-hi);
+    }
+
+    .pv-link {
+      justify-self: start;
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 0.2rem;
+      white-space: nowrap;
+    }
+    .pv-link:hover { color: var(--ink); }
+
+    /* Cómo funciona */
+    .pv-how {
+      margin-top: clamp(50px, 8vw, 92px);
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--line);
+    }
+    .pv-how h2 {
+      margin: 0 0 1.2rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.4rem, 3vw, 1.7rem);
+    }
+    .pv-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pv-step {
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .pv-step b {
+      display: block;
+      margin-bottom: 0.55rem;
+      font: 600 9.5px/1 var(--font-mono);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+    .pv-step p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+    .pv-step code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: rgba(34, 30, 24, 0.07);
+      padding: 0.08em 0.32em;
+    }
+
+    /* Pie */
+    .pv-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      font: 500 9.5px/1.5 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 720px) {
+      .pv-block-head p { margin-left: 0; }
+      .pv-tools { grid-template-columns: 1fr 1fr; }
+      .pv-url { grid-column: 1 / -1; }
+      .pv-link { grid-column: 1 / -1; margin-top: 0.2rem; }
+    }
+  </style>
+</head>
+<body class="preview">
+  <div class="pv-wrap">
+
+    <header class="pv-hero">
+      <p class="pv-kicker">PAPIROMESA · Sistema de créditos</p>
+      <h1 class="pv-title">Dos paneles.<br><em>Un mismo doblez.</em></h1>
+      <p class="pv-lede">
+        Los créditos del estudio, siempre iguales. Elige el panel de la división,
+        copia el código y pégalo donde lo necesites: una web, un juego o una página
+        especial. Todo vive en este repositorio.
+      </p>
+      <ul class="pv-badges">
+        <li class="pv-badge">Copia y pega</li>
+        <li class="pv-badge">Altura automática</li>
+        <li class="pv-badge">Sin dependencias</li>
+        <li class="pv-badge">Un solo diseño</li>
+      </ul>
+    </header>
+
+    <main>
+
+      <!-- 01 · Web -->
+      <section class="pv-block" id="web">
+        <div class="pv-block-head">
+          <span class="pv-num" aria-hidden="true">01</span>
+          <h2>Web</h2>
+          <p>Para webs, portfolios y productos digitales. Acento verde tinta.</p>
+        </div>
+
+        <div class="pv-frame">
+          <iframe data-pm-credits src="web/" title="Créditos — PAPIROMESA-UX" height="760" loading="lazy"></iframe>
+        </div>
+
+        <div class="pv-tools">
+          <label class="pv-sr" for="url-web">URL del panel web</label>
+          <input class="pv-url" id="url-web" type="text" readonly data-url="web" value="web/">
+          <button class="pv-btn" type="button" data-copy-url="web">Copiar URL</button>
+          <button class="pv-btn pv-btn--primary" type="button" data-copy-code="web">Copiar código</button>
+          <a class="pv-link" href="web/" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>
+      </section>
+
+      <!-- 02 · Games -->
+      <section class="pv-block" id="games">
+        <div class="pv-block-head">
+          <span class="pv-num" aria-hidden="true">02</span>
+          <h2>Games</h2>
+          <p>Para videojuegos, demos y prototipos. Acento terracota.</p>
+        </div>
+
+        <div class="pv-frame">
+          <iframe data-pm-credits src="games/" title="Créditos — PAPIROMESA GAMES" height="760" loading="lazy"></iframe>
+        </div>
+
+        <div class="pv-tools">
+          <label class="pv-sr" for="url-games">URL del panel de juegos</label>
+          <input class="pv-url" id="url-games" type="text" readonly data-url="games" value="games/">
+          <button class="pv-btn" type="button" data-copy-url="games">Copiar URL</button>
+          <button class="pv-btn pv-btn--primary" type="button" data-copy-code="games">Copiar código</button>
+          <a class="pv-link" href="games/" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>
+      </section>
+
+      <!-- Cómo funciona -->
+      <section class="pv-how" id="como">
+        <h2>Cómo se usa</h2>
+        <ol class="pv-steps">
+          <li class="pv-step">
+            <b>01 · Publica</b>
+            <p>Sube el repo a GitHub y activa Pages (rama <code>main</code>, carpeta raíz).</p>
+          </li>
+          <li class="pv-step">
+            <b>02 · Copia</b>
+            <p>Usa «Copiar código». Incluye el <code>iframe</code> y el script de altura.</p>
+          </li>
+          <li class="pv-step">
+            <b>03 · Pega</b>
+            <p>Pégalo en cualquier página con HTML. El script va una sola vez por página.</p>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer class="pv-foot">
+      <span>PAPIROMESA · Créditos</span>
+      <span>v1.0 · <span data-year>2026</span> · Hecho de papel y código</span>
+    </footer>
+
+  </div>
+
+  <script src="embed.js" defer></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var base = new URL("./", window.location.href);
+      var urls = {
+        web: new URL("web/", base).href,
+        games: new URL("games/", base).href
+      };
+      var titles = {
+        web: "Créditos — PAPIROMESA-UX",
+        games: "Créditos — PAPIROMESA GAMES"
+      };
+      var scriptUrl = new URL("embed.js", base).href;
+
+      /* Rellenar las URLs visibles */
+      Object.keys(urls).forEach(function (key) {
+        var input = document.querySelector('[data-url="' + key + '"]');
+        if (input) input.value = urls[key];
+      });
+
+      /* Año del pie */
+      var year = String(new Date().getFullYear());
+      var years = document.querySelectorAll("[data-year]");
+      for (var i = 0; i < years.length; i++) years[i].textContent = year;
+
+      function snippet(key) {
+        return '<iframe data-pm-credits\n' +
+               '        src="' + urls[key] + '"\n' +
+               '        title="' + titles[key] + '"\n' +
+               '        height="760" loading="lazy"></iframe>\n' +
+               '<script src="' + scriptUrl + '" defer><' + '/script>';
+      }
+
+      function legacyCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-1000px";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function copy(text, button) {
+        function feedback(ok) {
+          if (!button.dataset.label) {
+            button.dataset.label = button.textContent;
+          }
+          button.textContent = ok ? "Copiado ✓" : "No se pudo";
+          window.setTimeout(function () {
+            button.textContent = button.dataset.label;
+          }, 1600);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { feedback(true); },
+            function () { feedback(legacyCopy(text)); }
+          );
+        } else {
+          feedback(legacyCopy(text));
+        }
+      }
+
+      document.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!(target instanceof Element)) return;
+
+        var byUrl = target.closest("[data-copy-url]");
+        if (byUrl) {
+          copy(urls[byUrl.getAttribute("data-copy-url")], byUrl);
+          return;
+        }
+
+        var byCode = target.closest("[data-copy-code]");
+        if (byCode) {
+          copy(snippet(byCode.getAttribute("data-copy-code")), byCode);
+        }
+      });
+
+      /* Seleccionar la URL al enfocar */
+      var inputs = document.querySelectorAll(".pv-url");
+      for (var j = 0; j < inputs.length; j++) {
+        inputs[j].addEventListener("focus", function () { this.select(); });
+      }
+    })();
+  </script>
+</body>
+</html>
